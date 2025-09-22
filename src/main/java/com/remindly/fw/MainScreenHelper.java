@@ -38,4 +38,8 @@ public class MainScreenHelper extends BaseHelper {
         pause(500);
         return driver.findElement(By.id("recycle_repeat_info")).getText();
     }
+
+    public boolean isRepetitionContains(String minute) {
+        return getRepeatInfoText().contains(minute);
+    }
 }

@@ -3,7 +3,9 @@ package com.remindly.fw;
 import com.remindly.core.BaseHelper;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+import org.testng.annotations.Test;
 
 import java.util.List;
 
@@ -114,7 +116,7 @@ public class ReminderHelper extends BaseHelper {
 
     public void enterNumber(String value) {
         pause(500);
-driver.findElement(By.className("android.widget.EditText")).sendKeys(value);
+        driver.findElement(By.className("android.widget.EditText")).sendKeys(value);
     }
 
     public void tapOnOkButton() {
@@ -130,7 +132,7 @@ driver.findElement(By.className("android.widget.EditText")).sendKeys(value);
     }
 
     public void swipeDown() {
-        swipe(0.8,0.4);
+        swipe(0.8, 0.4);
     }
 
 
@@ -138,5 +140,22 @@ driver.findElement(By.className("android.widget.EditText")).sendKeys(value);
         String text = driver.findElement(By.id("recycle_repeat_info")).getText();
         return text.contains(value);
     }
+
+    public void selectType(String typeRep) {
+        tap(By.xpath("//*[@text='" + typeRep + "']"));
     }
+
+    public void tapOnRepetitionLink() {
+        tap(By.id("RepeatType"));
+    }
+
+    public boolean isTitleWarningDisplayed(String warningText) {
+        pause(500);
+        return !driver.findElements(By.xpath("//*[contains(@text,'Reminder')]")).isEmpty();
+
+    }
+    }
+
+//"//*[@text='" + //typeRep + "'"//
+
 

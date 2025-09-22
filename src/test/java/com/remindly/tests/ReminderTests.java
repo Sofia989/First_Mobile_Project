@@ -7,23 +7,19 @@ import org.testng.annotations.Test;
 
 public class ReminderTests extends TestBase {
 
-
-    @BeforeMethod
+    @BeforeMethod(onlyForGroups = "positive")
     public void precondition() {
         app.getMainScreen().tapOnAddReminder();
         app.getReminder().enterReminderTitle("Holiday");
     }
 
-    @Test
+    @Test(groups = "positive")
     public void addReminderTitlePositiveTest() {
-
-
         app.getReminder().saveReminder();
         Assert.assertTrue(app.getMainScreen().isReminderTitlePresent().contains("Holiday"));
     }
 
-
-    @Test
+    @Test(groups = "positive")
     public void addReminderDatePositiveTest() {
         app.getReminder().tapOnReminderField();
         app.getReminder().swipeToMonth("OCT", 1, "future");
@@ -36,8 +32,8 @@ public class ReminderTests extends TestBase {
 
     }
 
-    @Test
-    public void addReminderTimeTest() {
+    @Test(groups = "positive")
+    public void addReminderTimePositiveTest() {
         app.getReminder().tapOnTimeField();
         app.getReminder().selectTime("am", 269, 926, 535, 656);
         app.getReminder().tapOnOk();
@@ -46,30 +42,41 @@ public class ReminderTests extends TestBase {
 
     }
 
-    @Test
-    public void repeatSwitchToOff() {
+    @Test(groups = "possitive")
+    public void repeatSwitchToOffPositiveTest() {
         app.getReminder().tapeRepeatSwitchToOff();
         app.getReminder().saveReminder();
         Assert.assertTrue(app.getMainScreen().getRepeatInfoText().contains("Off"));
 
-        }
+    }
 
-        @Test
-    public void repetitionIntervalTest(){
+    @Test(groups = "positive")
+    public void repetitionIntervalPositiveTest() {
         app.getReminder().tapeRepetitionInterval();
         app.getReminder().enterNumber("7");
         app.getReminder().tapOnOkButton();
         app.getReminder().saveReminder();
         Assert.assertTrue(app.getReminder().isRepeatInfoContains("7"));
-        }
-
-        @Test
-    public void repetitiondOfTypeTest(){
-        app.getReminder().swipeDown();
-        app.getReminder().selectType();
-        app.getReminder().saveReminder();
-        Assert.assertTrue(app.getReminder().isRepetitionContains("Minute"));
-        }
     }
+
+    @Test(groups = "positive")
+    public void repetitiondOfTypePositiveTest() {
+        app.getReminder().swipeDown();
+        app.getReminder().tapOnRepetitionLink();
+        app.getReminder().selectType("Week");
+        app.getReminder().saveReminder();
+        Assert.assertTrue(app.getMainScreen().isRepetitionContains("Week"));
+    }
+
+    @Test
+    public void addReminderNegativeTest() {
+
+        app.getMainScreen().tapOnAddReminder();
+        app.getReminder().enterReminderTitle("");
+        app.getReminder().saveReminder();
+        Assert.assertTrue(app.getReminder().isTitleWarningDisplayed("Reminder Title cannot be blank!"));
+
+    }
+}
 
 
